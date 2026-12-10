@@ -85,6 +85,46 @@ img, video, canvas, svg { max-width: 100%; }
   .english-title { font-size: 11px; letter-spacing: 1px; }
 }
 
+
+/* Mobile viewport repair: prevent decorative layers and long content from widening the page. */
+html,body{width:100%;max-width:100%;overflow-x:clip}
+*,*::before,*::after{box-sizing:border-box}
+img,video,canvas,svg{max-width:100%}
+main,.topbar,.topinner,.reader,.reader-wrap{min-width:0;max-width:100%}
+.hero,.hero-copy,.hero-art,.section-head,.dashboard,.panel,.reader-hero,.reader-body{min-width:0;max-width:100%}
+.hero:before{left:0;right:0;max-width:100%;overflow:hidden}
+.hero h1,.reader-title{max-width:100%;overflow-wrap:anywhere;word-break:normal}
+.english-title{max-width:100%;overflow-wrap:anywhere;letter-spacing:clamp(1px,1vw,4px)}
+@media(max-width:800px){
+  html,body{overflow-x:clip}
+  main{width:100%;padding-left:15px;padding-right:15px}
+  .hero{width:100%;grid-template-columns:minmax(0,1fr);overflow:clip}
+  .hero-copy{width:100%;min-width:0}
+  .hero h1{font-size:clamp(32px,7.2vw,46px);line-height:1.32;letter-spacing:-.7px}
+  .eyebrow{flex-wrap:wrap;letter-spacing:1px;line-height:1.8}
+  .hero-desc{width:100%;max-width:100%;overflow-wrap:anywhere}
+  .hero-art{width:100%;min-width:0;min-height:clamp(250px,65vw,340px);overflow:clip}
+  .orb{width:min( min(300px,72vw),100%)}
+  .floating-poster{width:clamp(72px,18vw,94px);right:7%;top:8%}
+  .floating-poster.second{width:clamp(68px,16vw,87px);left:7%;bottom:6%}
+  .section-head{flex-wrap:wrap}
+  .section-head h2{max-width:100%;overflow-wrap:anywhere}
+  .progress-panel,.milestone{min-width:0;max-width:100%}
+  .mobile-bottom{width:100%;max-width:100%;overflow:hidden}
+  .mobile-bottom button{min-width:0;flex:1;padding-inline:2px}
+  .reader-wrap{width:100%;padding-left:15px;padding-right:15px}
+  .reader-hero{grid-template-columns:minmax(88px,30%) minmax(0,1fr)}
+  .reader-intro,.story-paragraph,.detailbox p{overflow-wrap:anywhere}
+}
+@media(max-width:420px){
+  .hero h1{font-size:clamp(30px,8vw,36px)}
+  .orb{width:min(260px,70vw)}
+  .floating-poster{width:72px}
+  .floating-poster.second{width:68px}
+  .section-head h2{font-size:21px}
+  .reader-hero{grid-template-columns:88px minmax(0,1fr);gap:12px}
+}
+
 </style>
 <link rel="stylesheet" href="enhancements.css">
 </head>
