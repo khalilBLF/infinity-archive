@@ -340,3 +340,102 @@ let note=document.createElement('div');note.className='iaNote';note.innerHTML='<
 
 </script>
 </body></html>
+
+
+/* MOBILE LAYOUT FIX v2 — constrain every layout layer to the real viewport */
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden !important;
+  scroll-padding-top: 72px;
+}
+body {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0 !important;
+  margin: 0;
+  overflow-x: hidden !important;
+  position: relative;
+}
+img, video, canvas, svg { max-width: 100%; }
+@media (max-width: 800px) {
+  .topbar, .topinner, main, .view, .hero, .hero-copy,
+  .hero-art, .dashboard, .panel, .section-head, .footer {
+    width: 100%;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+  main { padding-left: 14px !important; padding-right: 14px !important; }
+  .hero {
+    display: flex !important;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    overflow: hidden;
+  }
+  .hero-copy { width: 100%; overflow-wrap: anywhere; }
+  .hero h1 {
+    width: 100%;
+    max-width: 100%;
+    font-size: clamp(32px, 9vw, 46px) !important;
+    line-height: 1.35;
+    letter-spacing: -0.7px;
+    overflow-wrap: anywhere;
+    word-break: normal;
+  }
+  .hero-desc {
+    width: 100%;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    font-size: 15px;
+    line-height: 2;
+  }
+  .english-title {
+    width: 100%;
+    max-width: 100%;
+    font-size: clamp(13px, 4vw, 20px);
+    letter-spacing: 2px;
+    overflow-wrap: anywhere;
+  }
+  .hero-art {
+    min-height: clamp(250px, 72vw, 340px) !important;
+    overflow: hidden;
+  }
+  .orb { width: min(76vw, 300px) !important; max-width: 100%; }
+  .floating-poster { max-width: 25vw; }
+  .floating-poster.second { max-width: 23vw; }
+  .mobile-bottom {
+    width: 100%;
+    max-width: 100%;
+    left: 0;
+    right: 0;
+    overflow: hidden;
+    box-sizing: border-box;
+  }
+  .mobile-bottom button {
+    flex: 1 1 0;
+    min-width: 0 !important;
+    max-width: 20%;
+    padding-left: 1px;
+    padding-right: 1px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: center;
+  }
+  #iaTools { left: 8px; }
+  .section-head { flex-wrap: wrap; }
+  .movie-grid, .character-grid, .concept-grid, .stone-grid,
+  .columns, .detail-grid { min-width: 0; }
+  .movie-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .reader-wrap { width: 100%; max-width: 100%; min-width: 0; }
+  .reader-body { width: 100%; max-width: 100%; min-width: 0; }
+}
+@media (max-width: 420px) {
+  main { padding-left: 12px !important; padding-right: 12px !important; }
+  .hero h1 { font-size: clamp(30px, 8.8vw, 38px) !important; }
+  .hero-art { min-height: 250px !important; }
+  .mobile-bottom button { font-size: 9px; }
+}
