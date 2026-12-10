@@ -40,6 +40,7 @@ body.iaSepia .reader{background:#17130f}body.iaSepia .story-paragraph{color:#e8d
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 
 </style>
+<link rel="stylesheet" href="enhancements.css">
 </head>
 <body><div class="noise"></div>
 <header class="topbar"><div class="topinner">
@@ -226,6 +227,7 @@ document.getElementById('globalSearch').addEventListener('keydown',e=>{if(e.key=
 function init(){renderFilters();renderFeatured();renderMcu();renderLegacy();renderCharacters();renderTimeline();renderKnowledge();updateProgress();document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.view;if(v)showView(v)}));const due=new Date('2026-12-18T00:00:00+01:00');const now=new Date();const days=Math.ceil((due-now)/(1000*60*60*24));const milestone=document.querySelector('.milestone p');if(days>=0&&milestone)milestone.textContent=`${days} ${days===1?'يوم':'أيام'} متبقية · 18 ديسمبر 2026، الموعد العام المنشور لدى Disney.`;document.getElementById('totalCount').textContent=films.length;}
 init();
 </script>
+<script src="enhancements.js"></script>
 <script>
 
 (function(){
